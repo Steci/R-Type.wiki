@@ -73,9 +73,15 @@ E_Player::E_Player(int position_x, int position_y, float size_x, float size_y)
     addComponent(std::make_shared<C_Health>(100));
     addComponent(std::make_shared<C_Hitbox>(33, 17));
     addComponent(std::make_shared<C_Score>());
-}```
+}
+```
 
 ## Systems
 
 Systems are the rules of the game's world, for example physics, rendering, weapons, etc. In a similar way to entities, they originate from our `System` abstract class, and this abstract originates from the `ISystem` interface.
 Our Systems are to be contained in a `SystemManager` which task is to serve as a storage place for all systems and update all the systems
+
+### Rendering
+
+Our game engine allows for custom rendering, tho for our R-Type game we have chosen to use the very practical `raylib`, other developers might want to use other graphic libraries. All of that is possible because our game-engine allows for custom **Renderers Systems**
+
