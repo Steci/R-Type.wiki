@@ -79,9 +79,20 @@ E_Player::E_Player(int position_x, int position_y, float size_x, float size_y)
 ## Systems
 
 Systems are the rules of the game's world, for example physics, rendering, weapons, etc. In a similar way to entities, they originate from our `System` abstract class, and this abstract originates from the `ISystem` interface.
-Our Systems are to be contained in a `SystemManager` which task is to serve as a storage place for all systems and update all the systems
+Our Systems are to be contained in a `SystemManager` which task is to serve as a storage place for all systems and update all the systems, in our case, the system storage looks like this : `std::vector<ISystem*> _systems;`
 
 ### Rendering
 
-Our game engine allows for custom rendering, tho for our R-Type game we have chosen to use the very practical [raylib](https://www.raylib.com/), other developers might want to use other graphic libraries. All of that is possible because our game-engine allows for custom **Renderers Systems**
+Our game engine allows for custom rendering, tho for our R-Type game we have chosen to use the very practical [raylib](https://www.raylib.com/), other developers might want to use other graphic libraries. All of that is possible because our game-engine allows for custom **Renderers Systems**.
+
+
+## Sparse Array
+
+In order to store the game's entities, our game engine contains a Sparse Array feature, an advanced array which allows the developer to store entities without having to care too much about vector manipulation when trying to add & remove elements.
+This sparse array is templated, so in theory you can make it store anything you'd like, but in most cases it will be used for Entity storage.
+In the `SparseArray` class you will find two vectors, `dense` is the storage of actual elements of the type specified when the Sparse Array is created, and `sparse` is an int vector used to associate indexes to element ids.
+```cpp
+std::vector<std::shared_ptr<T>> dense; // Stores actual elements
+std::vector<int> sparse; // Maps IDs to indices in 'dense'
+```
 
