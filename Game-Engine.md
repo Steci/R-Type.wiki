@@ -24,7 +24,8 @@ struct C_Health : public Component {
 };
 ```
 
-Additionnaly you will need to add `serialize` and `deserilaze` methods for network communication. If we take the previous component, these methods would make the component look like this :
+Note that our engine already includes some basic game components such as `Transform`, `Health` or `Sprite`. These are made to allow a swift process when starting out a prototype and they can be overridden later on.
+Additionnaly you will need to add `serialize` and `deserialize` methods for network communication. If we take the previous component, these methods would make the component look like this :
 
 ```cpp
 struct C_Health : public Component {
@@ -85,6 +86,28 @@ Our Systems are to be contained in a `SystemManager` which task is to serve as a
 
 Our game engine allows for custom rendering, tho for our R-Type game we have chosen to use the very practical [raylib](https://www.raylib.com/), other developers might want to use other graphic libraries. All of that is possible because our game-engine allows for custom **Renderers Systems**.
 
+A simple renderer system would look like this :
+
+```cpp
+class S_Renderer : public System {
+    public:
+        S_Renderer() = default;
+        S_Renderer(int w, int h, int fps, std::string wName, const std::string& imagePath);
+        ~S_Renderer() = default;
+
+        void render();
+        void update() override;
+
+    private:
+        int _screenWidth;
+        int _screenHeight;
+        int _targetFps;
+        std::string _windowName;
+        Camera2D _camera;
+};
+```
+**Note :** This renderer is set up with [raylib](https://www.raylib.com/) elements and is intended to be a raylib renderer.
+
 
 ## Sparse Array
 
@@ -95,4 +118,12 @@ In the `SparseArray` class you will find two vectors, `dense` is the storage of 
 std::vector<std::shared_ptr<T>> dense; // Stores actual elements
 std::vector<int> sparse; // Maps IDs to indices in 'dense'
 ```
+And you can initialize a Sparse Array for entities in the following way
+```cpp
+SparseArray<IEntity> entities;
+```
 
+
+## Networking
+
+Our game engine allows for network building & multiplayer games.
