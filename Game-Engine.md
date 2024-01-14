@@ -83,5 +83,5 @@ Our Systems are to be contained in a `SystemManager` which task is to serve as a
 
 ### Rendering
 
-Our game engine allows for custom rendering, tho for our R-Type game we have chosen to use the very practical `raylib`, other developers might want to use other graphic libraries. All of that is possible because our game-engine allows for custom **Renderers Systems**
+Our game engine allows for custom rendering, tho for our R-Type game we have chosen to use the very practical [raylib](https://www.raylib.com/), other developers might want to use other graphic libraries. All of that is possible because our game-engine allows for custom **Renderers Systems**
 
