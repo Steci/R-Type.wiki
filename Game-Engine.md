@@ -82,6 +82,33 @@ E_Player::E_Player(int position_x, int position_y, float size_x, float size_y)
 Systems are the rules of the game's world, for example physics, rendering, weapons, etc. In a similar way to entities, they originate from our `System` abstract class, and this abstract originates from the `ISystem` interface.
 Our Systems are to be contained in a `SystemManager` which task is to serve as a storage place for all systems and update all the systems, in our case, the system storage looks like this : `std::vector<ISystem*> _systems;`
 
+In a similar way to entities, systems inherit from the abstract `System`, which itself inherits from the `ISystem` interface.
+
+```cpp
+class ISystem {
+    public:
+        virtual ~ISystem() = default;
+        virtual void update() = 0;
+
+    protected:
+        std::vector<IEntity*> _entities; /**< The list of entities managed by the system. */
+};
+```
+
+```cpp
+class System : public ISystem {
+    public:
+        System() = default;
+        ~System() = default;
+        void update() override = 0;
+        void addEntity(IEntity* entity);
+        void removeEntity(IEntity* entity);
+        void clearEntities() { _entities.clear(); };
+};
+```
+
+The systems store a list of entities that can then be accessed inside the system's code for manipulation (ex: rendering, moving, updating, etc)
+
 ### Rendering
 
 Our game engine allows for custom rendering, tho for our R-Type game we have chosen to use the very practical [raylib](https://www.raylib.com/), other developers might want to use other graphic libraries. All of that is possible because our game-engine allows for custom **Renderers Systems**.
