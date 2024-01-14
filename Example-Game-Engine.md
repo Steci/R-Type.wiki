@@ -7,7 +7,9 @@ int main(void)
 {
     printf("Game started\n");
 
+    // The system manager is used to store and update systems.
     SystemManager manager;
+    // We initialize a sparse array of entities
     SparseArray<IEntity> entities;
 
     manager.addSystem<S_Renderer>(entities);
